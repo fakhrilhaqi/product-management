@@ -8,8 +8,8 @@ import lombok.Data;
 public class LoginRequest {
     @NotNull
     @Email
-    private String Email;
+    private String email;
 
     @NotNull
-    private String Password;
+    private String password;
 }
