@@ -2,6 +2,7 @@ package com.example.productmanagement.service;
 
 import com.example.productmanagement.entity.Product;
 import com.example.productmanagement.repository.ProductRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -11,29 +12,28 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
 
-    @Autowired
-    private ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
     @Override
     @Transactional
     public Product createProduct(Product product) {
-        product.setId(0);
         product.setCreatedAt(new java.util.Date());
         return productRepository.save(product);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Product getProductById(int id) {
-        return productRepository.findById((long) id).orElse(null);
+        return productRepository.findById((long) id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public List<Product> searchProducts(String name, BigDecimal minPrice, BigDecimal maxPrice) {
-        if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) <= 0) {
+        if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) > 0) {
             throw new IllegalArgumentException("Minimum price cannot be greater than maximum price");
         }
 
@@ -52,7 +52,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
