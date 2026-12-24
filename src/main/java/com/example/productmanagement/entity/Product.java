@@ -20,9 +20,21 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    @Column(nullable = false,length = 100)
     private String name;
+
+    @Column(length = 1000)
     private String description;
+
+    @Column(nullable = false,precision = 14, scale = 2)
     private BigDecimal price;
+
+    @Column(nullable = false,updatable = false)
     private Date createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = new Date();
+    }
 
 }
