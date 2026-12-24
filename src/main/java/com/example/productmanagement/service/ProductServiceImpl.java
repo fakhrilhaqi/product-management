@@ -1,6 +1,7 @@
 package com.example.productmanagement.service;
 
 import com.example.productmanagement.entity.Product;
+import com.example.productmanagement.exception.ResourceNotFoundException;
 import com.example.productmanagement.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.nio.file.ReadOnlyFileSystemException;
 import java.util.List;
 
 @Service
@@ -27,7 +29,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public Product getProductById(int id) {
-        return productRepository.findById((long) id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
+        return productRepository.findById((long) id).orElseThrow(() -> new ResourceNotFoundException("Product id "+id+" not found"));
     }
 
     @Override
